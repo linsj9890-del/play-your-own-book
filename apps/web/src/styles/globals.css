@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --color-theme: #00f0ff;
+  --color-theme-gold: #d4af37;
+  --color-bg: #050505;
+  --color-panel: rgba(15, 15, 18, 0.9);
+  --color-border: rgba(0, 240, 255, 0.3);
+  --color-text: #e5e5e5;
+  --color-text-muted: #666;
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eq {
+  0% { height: 2px; }
+  100% { height: 12px; }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Eye overlay animation */
+.eye-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.eyelid {
+  width: 100%;
+  height: 50vh;
+  background: #000;
+  transition: transform 2.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.eyelid.top { transform-origin: top; }
+.eyelid.bottom { transform-origin: bottom; }
+
+.eyes-open .eyelid.top,
+.eyes-open .eyelid.bottom {
+  transform: scaleY(0);
+}
+
+/* Blur focus effect */
+.blur-focus {
+  filter: blur(10px);
+  animation: focusIn 3s ease-out 1.5s forwards;
+}
+
+@keyframes focusIn {
+  to { filter: blur(0); }
+}
+
+/* Sidebar component classes */
+.sidebar {
+  width: 320px;
+  background: var(--color-panel);
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  color: var(--color-theme);
+  font-size: 0.9em;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 10px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
+}
+
+.sidebar-toggle {
+  display: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* Dice mini button next to labels */
+.dice-mini {
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 4px;
+  transition: 0.2s;
+  user-select: none;
+}
+
+.dice-mini:hover {
+  filter: brightness(1.5);
+}
+
+/* World details section */
+.world-section summary {
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  padding: 4px 0;
+}
+
+.world-section summary:hover {
+  color: var(--color-theme);
+}
+
+/* Setup box */
+.setup-box h1 {
+  margin-bottom: 25px;
+  font-size: 26px;
+  text-transform: uppercase;
+  font-family: var(--font-serif);
+  letter-spacing: 3px;
+  color: var(--color-theme);
+  text-align: center;
+}
+
+/* Scene image */
+.scene-image {
+  margin: 16px 0 16px 20px;
+  border-radius: 6px;
+  max-width: 100%;
+  border: 1px solid #333;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* Form row */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+/* ======== Platform-Specific Safe Area Adapters ======== */
+
+/* iOS safe area */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .sidebar {
+    padding-top: calc(20px + env(safe-area-inset-top));
+  }
+  .input-bar-container {
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Android edge-to-edge */
+@media (max-width: 768px) {
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Desktop (Tauri) window drag region */
+[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+}
+
+/* Native scrollbar for Tauri */
+@supports (-webkit-app-region: drag) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+}
+
+/* ======== Mobile responsive ======== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    height: 100vh;
+    z-index: 200;
+    transition: right 0.3s ease;
+    border-radius: 0;
+    border-left: 1px solid #333;
+  }
+
+  .sidebar.open {
+    right: 0;
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 199;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .sidebar-toggle {
+    display: block;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    padding: 8px 14px;
+    font-size: 0.8em;
+    border: 1px solid #555;
+    color: #aaa;
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .sidebar-toggle:hover {
+    border-color: var(--color-theme);
+    color: var(--color-theme);
+  }
+}

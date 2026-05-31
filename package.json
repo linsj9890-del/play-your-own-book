@@ -1,0 +1,20 @@
+{
+  "name": "play-your-own-book",
+  "private": true,
+  "version": "0.1.0",
+  "description": "玩出你的一本书！— 玩家驱动 × AI辅助 × 多模态具象化 = 一部活的、可读的小说",
+  "scripts": {
+    "dev": "pnpm --filter @poyb/web dev",
+    "build": "pnpm --filter @poyb/web build",
+    "start": "node server.js",
+    "preview": "pnpm --filter @poyb/web preview",
+    "test": "pnpm --filter @poyb/engine test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

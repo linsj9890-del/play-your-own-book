@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+coverage
+.turbo
+
+# Tauri
+src-tauri/target
+src-tauri/gen
+src-tauri/icons
+
+# Vite
+.vite

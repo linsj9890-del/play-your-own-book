@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicehash/tauri/dev/crates/tauri-config-schema/schema.json",
+  "productName": "玩出你的一本书",
+  "version": "0.1.0",
+  "identifier": "com.poyb.playyourownbook",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:3000",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "玩出你的一本书! - Play Your Own Book",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "wix": {
+        "language": "zh-CN"
+      }
+    },
+    "category": "Game",
+    "shortDescription": "玩家驱动 × AI辅助 × 多模态具象化",
+    "longDescription": "玩出你的一本书! — 玩家作为主角和作者，AI 作为世界模拟器，共同创造独一无二的交互式小说世界。"
+  }
+}
